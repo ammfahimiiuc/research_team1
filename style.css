@@ -1,0 +1,461 @@
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --ink:        #12182B;   /* page background, deep ink navy   */
+  --ink-raised: #1B2340;   /* raised panels on dark bg          */
+  --ink-line:   #333d63;   /* hairline rules on dark             */
+  --paper:      #F6F1E7;   /* card / paper surface               */
+  --paper-dim:  #ECE4D2;   /* secondary paper surface            */
+  --oxblood:    #8C3A2B;   /* primary accent — stamp / links      */
+  --oxblood-dk: #6E2C20;
+  --gold:       #B8902A;  /* secondary accent — seals / marks     */
+  --charcoal:   #24211B;  /* body text on paper                  */
+  --bone:       #E9E4D6;  /* body text on ink                    */
+  --bone-dim:   #A9A7C4;  /* muted text on ink                   */
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono:  "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 3px;
+  --max-w: 880px;
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+body{
+  margin:0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a{ color: inherit; }
+
+:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+h1,h2,h3{
+  font-family: var(--serif);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ============================================================
+   SITE HEADER — present, identical, on every page.
+   This is real multi-page navigation: each link is a separate
+   .html file, not an anchor jump on one long page.
+   ============================================================ */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ink);
+  border-bottom: 1px solid var(--ink-line);
+}
+.site-header-inner{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+}
+.brand{
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--paper);
+  text-decoration: none;
+}
+.brand em{ font-style: italic; color: var(--gold); }
+
+.site-nav{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.3rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.site-nav a{
+  text-decoration:none;
+  color: var(--bone-dim);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s ease, color .15s ease;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible{
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.site-nav a.active{
+  color: var(--paper);
+  border-bottom-color: var(--gold);
+}
+
+/* ============================================================
+   HOME HERO — big masthead, only on index.html
+   ============================================================ */
+.masthead{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2.5rem;
+  border-bottom: 1px solid var(--ink-line);
+}
+.masthead-eyebrow{
+  display:block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--bone-dim);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ink-line);
+}
+.masthead-title{
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  line-height: 1.05;
+  color: var(--paper);
+  max-width: 14ch;
+}
+.masthead-title em{
+  font-style: italic;
+  color: var(--gold);
+}
+.masthead-sub{
+  max-width: 46ch;
+  margin: 1.1rem 0 0;
+  color: var(--bone-dim);
+  font-size: 1.02rem;
+}
+
+/* quick links from the home hero straight to each page */
+.home-links{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px,1fr));
+  gap: 0.7rem;
+  margin-top: 2.2rem;
+}
+.home-link-card{
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  color: var(--bone);
+  transition: border-color .15s ease, background .15s ease;
+}
+.home-link-card:hover, .home-link-card:focus-visible{
+  border-color: var(--gold);
+  background: var(--ink-raised);
+}
+.home-link-card .num{ font-family: var(--mono); font-size: 0.72rem; color: var(--gold); }
+.home-link-card .label{ display:block; font-family: var(--serif); font-size: 1rem; color: var(--paper); margin-top: 0.2rem; }
+
+/* ============================================================
+   PAGE HEADING — sub-pages (Publications, Datasets, etc.)
+   ============================================================ */
+.page-heading{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 2.6rem 1.5rem 1.4rem;
+}
+.page-heading .entry-index{ display:block; margin-bottom: 0.4rem; }
+.page-heading h1{
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--paper);
+}
+.page-heading p{
+  max-width: 52ch;
+  color: var(--bone-dim);
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   SECTIONS — shared
+   ============================================================ */
+.section{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 3.2rem 1.5rem;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.section-head{
+  display:flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+.section-head h2{
+  font-size: 1.7rem;
+  color: var(--paper);
+}
+.entry-index{
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.section-note{
+  flex-basis: 100%;
+  font-size: 0.88rem;
+  color: var(--bone-dim);
+  margin: 0.1rem 0 0;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-lede{
+  font-size: 1.08rem;
+  color: var(--bone);
+  max-width: 62ch;
+}
+.about-lede strong{ color: var(--paper); font-weight: 600; }
+
+.about-tags{
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap: 0.5rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.about-tags li{
+  border: 1px solid var(--ink-line);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius);
+  color: var(--bone-dim);
+}
+
+/* ============================================================
+   LEDGER LIST — the signature element
+   Each entry reads like a bibliography line. Hovering / focusing
+   reveals a small catalog "stamp" naming where the link goes.
+   ============================================================ */
+.ledger-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: entry;
+}
+
+.ledger-entry{
+  counter-increment: entry;
+  position: relative;
+  border: 1px solid var(--ink-line);
+  background: var(--ink-raised);
+  border-radius: var(--radius);
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+}
+
+.ledger-entry-link{
+  display:flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.05rem 1.2rem;
+  text-decoration:none;
+  color: var(--bone);
+}
+
+.ledger-num{
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--bone-dim);
+  min-width: 2ch;
+  padding-top: 0.15rem;
+}
+.ledger-num::before{ content: counter(entry, decimal-leading-zero); }
+
+.ledger-main{ flex: 1; min-width: 0; }
+
+.ledger-title{
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--paper);
+  margin: 0 0 0.25rem;
+}
+
+.ledger-meta{
+  font-size: 0.86rem;
+  color: var(--bone-dim);
+}
+.ledger-meta .dot{ margin: 0 0.4em; opacity: 0.5; }
+
+.ledger-chips{
+  display:flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.55rem;
+}
+.chip{
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--ink-line);
+  color: var(--bone-dim);
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.chip:hover, .chip:focus-visible{
+  border-color: var(--gold);
+  color: var(--paper);
+  background: rgba(184,144,42,0.1);
+}
+
+/* the stamp: appears on hover/focus of the whole entry, top-right,
+   like a library due-date stamp indicating destination */
+.ledger-stamp{
+  position:absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  border: 1px solid var(--oxblood);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius);
+  transform: rotate(-4deg) translateY(-2px);
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none;
+  background: var(--paper);
+}
+.ledger-entry:hover .ledger-stamp,
+.ledger-entry:focus-within .ledger-stamp{
+  opacity: 1;
+  transform: rotate(-4deg) translateY(0);
+}
+
+.ledger-entry:hover,
+.ledger-entry:focus-within{
+  border-color: var(--gold);
+}
+
+/* ============================================================
+   TEAM
+   ============================================================ */
+.team-groups{ display:flex; flex-direction:column; gap: 2rem; }
+.team-group h3{
+  font-size: 0.95rem;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.team-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+.team-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap: 0.6rem;
+  text-decoration:none;
+  color: var(--bone);
+  padding: 1rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: border-color .15s ease, background .15s ease;
+}
+.team-card:hover, .team-card:focus-visible{
+  border-color: var(--ink-line);
+  background: var(--ink-raised);
+}
+.avatar{
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: var(--paper-dim);
+  color: var(--oxblood);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.3rem;
+  display:flex; align-items:center; justify-content:center;
+  border: 1px solid var(--ink-line);
+}
+.team-name{ font-weight: 600; font-size: 0.92rem; color: var(--paper); }
+.team-role{ font-size: 0.76rem; color: var(--bone-dim); font-family: var(--mono); }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+.contact-card{
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  background: var(--ink-raised);
+}
+.contact-card h3{ font-size: 1.05rem; color: var(--paper); margin-bottom: 0.5rem; }
+.contact-card p{ font-size: 0.88rem; color: var(--bone-dim); margin: 0 0 0.8rem; }
+.contact-link{
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-socials{ display:flex; flex-direction:column; gap: 0.4rem; }
+.contact-socials a{
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--bone-dim);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 560px){
+  .masthead{ padding: 2.4rem 1.2rem 2rem; }
+  .section{ padding: 2.4rem 1.2rem; }
+  .ledger-entry-link{ padding: 0.9rem 1rem; gap: 0.7rem; }
+  .ledger-stamp{ display:none; } /* no hover on touch; chips already convey destination */
+}

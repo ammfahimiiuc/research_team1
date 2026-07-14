@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walkthroughs — [Your Research Team Name]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">[Your Team Name] <em>Ledger</em></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="publications.html">Publications</a>
+      <a href="datasets.html">Datasets</a>
+      <a href="resources.html">Code &amp; Figures</a>
+      <a href="videos.html" class="active">Walkthroughs</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-heading">
+    <span class="entry-index">§ 04</span>
+    <h1>Project Walkthroughs</h1>
+    <p>Start to finish, explained on camera.</p>
+  </div>
+
+  <section class="section">
+    <ol class="ledger-list" id="videos-list" aria-label="Video walkthroughs list"></ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span class="js-current-year">2026</span> [Your Research Team Name]. Built for GitHub Pages.</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  renderSingleLinkList("videos-list", VIDEOS, v => ({
+    title: v.title,
+    meta: v.meta,
+    url: v.youtubeUrl,
+    stampLabel: "YouTube"
+  }));
+</script>
+</body>
+</html>
